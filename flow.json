@@ -1,0 +1,90 @@
+[
+    {
+        "id": "01c2c778d4a980fd",
+        "type": "tab",
+        "label": "Regolamento SS Treviso per github",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9fa3ee5ecfc721fd",
+        "type": "switch",
+        "z": "01c2c778d4a980fd",
+        "name": "Intercetta comando regolamento",
+        "property": "payload.content",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "/regolamento",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 490,
+        "y": 220,
+        "wires": [
+            [
+                "71df9f5978711a23"
+            ]
+        ]
+    },
+    {
+        "id": "71df9f5978711a23",
+        "type": "function",
+        "z": "01c2c778d4a980fd",
+        "name": "Scrive il regolamento",
+        "func": "const chatId = msg.payload.chatId;\n\nconst regolamento = [\n    '📋 <b>LEGGI BENE IL REGOLAMENTO!</b>',\n    '',\n    'Questo è un gruppo <b>Bitcoin-only</b>, pubblico e aperto a tutti in cui si può partecipare in forma anonima.',\n    '',\n    'Nel gruppo Telegram e agli incontri dal vivo è <u>VIETATO</u>:',\n    '',\n    '🚫 Condividere eventi, canali o gruppi <u>esterni ai Satoshi Spritz</u>',\n    '🚫 Parlare, sponsorizzare o promuovere scamcoin',\n    '🚫 Promuovere trading, investimenti, piattaforme o rendite',\n    '🚫 Chiedere soldi, donazioni o fare raccolte fondi',\n    '🚫 Promuovere soluzioni custodial o servizi in cui “ti tengono loro i bitcoin”',\n    '🚫 Proporre acquisto, vendita o scambio di bitcoin',\n    '',\n    'Qui si parla di <b>Bitcoin, privacy, self-custody, divulgazione e cultura</b>.',\n    'Il prezzo di bitcoin non è il centro della discussione.',\n    '',\n    '🌐 <b>Regolamento completo:</b> <a href=\"https://satoshispritz.it/\">satoshispritz.it</a>'\n].join('\\n');\n\nmsg.payload = {\n    chatId: chatId,\n    type: 'message',\n    content: regolamento,\n    options: {\n        parse_mode: 'HTML',\n        disable_notification: false\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 220,
+        "wires": [
+            [
+                "986f026d394ac91e"
+            ]
+        ]
+    },
+    {
+        "id": "6a17f76d2321b650",
+        "type": "telegram receiver",
+        "z": "01c2c778d4a980fd",
+        "name": "Bot legge messaggi",
+        "bot": "",
+        "x": 210,
+        "y": 220,
+        "wires": [
+            [],
+            [
+                "9fa3ee5ecfc721fd"
+            ]
+        ]
+    },
+    {
+        "id": "986f026d394ac91e",
+        "type": "telegram sender",
+        "z": "01c2c778d4a980fd",
+        "name": "Bot invia il regolamento",
+        "bot": "NOME_DEL_TUO_BOT",
+        "x": 1050,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4678783bf214eb16",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot-plus": "1.10.0"
+        }
+    }
+]
